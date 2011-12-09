@@ -187,3 +187,105 @@ Double curly braces switch you back to HTML mode:
 {% if (is_logged_in) 
    {{ You are logged in!!! }} %}
 ```
+Single curly braces keep you in Pub Mode:
+
+```python  
+{% if (is_logged_in) {
+      include("logged_in_header.html") 
+   } %}
+```
+Of course you can still switch modes inside either:
+
+```python
+{% if (is_logged_in) 
+   {{ You are logged in!!! 
+         {% include ("logged_in_header.html") %}
+   }} %}
+```
+
+### Declaring Variables with `globals {}`
+
+You can update or create a var within a template with the ''globals'' construct.
+
+```python
+{% globals { <assignment1> [,<assignment2>, <assignment3>,... } %}
+```
+
+For example, to set a `site_url` var:
+
+```python
+{% globals { site_url : "http://www.okcupid.com" } %}
+```
+
+This sets two different vars, `age` and `screenname`, in one call:
+
+```python
+{% globals { age : 10, screenname : "Dr. Who" } %}
+```
+
+And, since variables can be much more complex than just floats, integers, and strings, you might be wondering how to set a big object.  It looks like like the object notation at the top of this page, with a set around it:
+
+```python
+{% globals { 
+     user : {
+        name : "maxwell",
+        age : 22,
+        emails : ["supermax@maxk.org", "submin@maxk.org"],
+        pi : 3.14
+     }
+%}
+```
+
+You can make right-hand assignments that are objects, too.
+
+```python
+{% globals {
+      old-fashioned : {
+         color : "cornsilk",
+         font-size : "2.0em"
+     }
+   globals {
+       user : {
+          name : "maxwell",
+          age : 22,
+          template : old-fashioned
+      }
+%}
+```
+
+Strings can be expanded at run-time:
+
+```python
+{% globals { 
+      user : {
+         name : "Maxwell",
+         usa_address : "%{street}\n%{city}, %{state} %{zip}"
+     }
+%}
+```
+
+### Looping
+
+The most powerful addition to pub is the shift from simple scalar vars to full-blown objects. An OKWS service can provide a complicated object or array of objects as a var, and pub can handle it nicely.  For example, let's say a `var %{buddies}` has been populated with the following data, in object notation:
+
+```python
+buddies : [
+    {name : "Adam", age : "20", gender : "m" },
+    {name : "Bill", age : "24", gender : "m" },
+    {name : "Caty", age : "25", gender : "f" },
+    {name : "Debb", age : "26", gender : "f" }
+]
+```
+
+We can print a nicely formatted list of them like so:
+
+```python
+{% for (buddy, buddies) {{
+      <li>%{buddy.name} is online. 
+          {% if (buddy.gender == "m") {{ <a href="#">Send him a message</a> }}
+             else                     {{ <a href="#">Send her a message</a> }}
+          %}
+       </li>
+   }}
+%}
+```
