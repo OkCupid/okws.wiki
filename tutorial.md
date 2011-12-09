@@ -58,7 +58,7 @@ Finally, the `oksrvc_simple_t` class implements the virtual method `oksrvc_t::po
 
 ```cpp
 void post_launch_pub (evb_t ev);
-``` 
+```
 
 The idea is that the service does its thing, perhaps firing off some asynchronous calls and waiting for results.  After all of that completes, it calls the `cb` callback to signify that it's done, providing `true` in the case of success and `false` in the case of failure.
 
