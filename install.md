@@ -53,9 +53,9 @@ In this example, we're building sfslite in "shdbg" mode (shared debug mode). Sha
 <td>Include Directory</td>
 </tr>
 <tr>
-<td>/usr/local/lib/sfslite/ _build-tag_</td>
-<td>/usr/local/lib/sfslite/ _build-tag_</td>
-<td>/usr/local/include/sfslite/ _build-tag_</td>
+<td>/usr/local/lib/sfslite/<i>build-tag</i></td>
+<td>/usr/local/lib/sfslite/<i>build-tag</i></td>
+<td>/usr/local/include/sfslite/<i>build-tag</i></td>
 </tr> 
 </table>
 
