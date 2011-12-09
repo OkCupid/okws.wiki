@@ -42,6 +42,7 @@ Now you can build sfslite. To do this, first make a build directory to build the
 % cd sfslite-1.2
 % <srcdir>/sfslite/cfg --with-mode=shdbg
 % gmake
+```
 
 In this example, we're building sfslite in "shdbg" mode (shared debug mode). Shared debug mode will automatically link against the Dmalloc library, will use shared linking, and will not optimize. It will also set the //build-tag// equal to shdbg. This tag determines installation directories as follows: 
 
