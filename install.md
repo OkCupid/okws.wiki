@@ -53,10 +53,10 @@ In this example, we're building sfslite in "shdbg" mode (shared debug mode). Sha
 <td>Include Directory</td>
 </tr>
 <tr>
-<td>/usr/local/lib/sfslite/_build-tag_</td>
-<td>/usr/local/lib/sfslite/_build-tag_</td>
-<td>/usr/local/include/sfslite/_build-tag_</td>
-</tr>
+<td>/usr/local/lib/sfslite/ _build-tag_</td>
+<td>/usr/local/lib/sfslite/ _build-tag_</td>
+<td>/usr/local/include/sfslite/ _build-tag_</td>
+</tr> 
 </table>
 
 We could have also given the configure script (cfg) the mode lite, which has optimization -O2, no Dmalloc linking, and sets the build-tag to lite.
