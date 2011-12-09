@@ -101,6 +101,7 @@ Finally, you can install your OKWS libraries, headers and executables:
 ```shell
 % su root
 # gmake install
+```
 
 As before, this will yield the following install configuration: 
 
