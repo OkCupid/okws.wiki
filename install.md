@@ -33,13 +33,15 @@ This checks out a copy of the sfslite sources and places them in the `sfslite` d
 % cd sfslite
 % sh setup.gnu -f -i -s
 ```
+
 Now you can build sfslite. To do this, first make a build directory to build the SFS object files. This might be a temporary directory, but it also might be useful to have the SFS objects around for future reference. Then, you're ready to configure and build: 
 
-  % cd <builddir>
-  % mkdir sfslite-1.2
-  % cd sfslite-1.2
-  % <srcdir>/sfslite-1.2/cfg --with-mode=shdbg
-  % gmake
+```shell
+% cd <builddir>
+% mkdir sfslite-1.2
+% cd sfslite-1.2
+% <srcdir>/sfslite/cfg --with-mode=shdbg
+% gmake
 
 In this example, we're building sfslite in "shdbg" mode (shared debug mode). Shared debug mode will automatically link against the Dmalloc library, will use shared linking, and will not optimize. It will also set the //build-tag// equal to shdbg. This tag determines installation directories as follows: 
 
