@@ -30,7 +30,7 @@ Inside pub mode, some commands -- covered later in detail -- switch back into HT
    if(x==1) {{ This is some normal text }}
    include("somefile.html")
 %}
-``
+```
 
 The HTML mode inside the double curly braces is just as powerful as the top-level HTML mode. So it, too, can switch back into Pub Mode, with yet another `{% .. %}` region.  You can nest arbitrarily deep:
 
