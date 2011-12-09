@@ -1,4 +1,3 @@
-
 # Tutorial on Building Web Services With OKWS
 
 The gameplan for building and running a new service with OKWS is as follows:
@@ -54,12 +53,12 @@ From the code, another method of `oksrvc_simple_t` is the constructor, which jus
 
 Finally, the `oksrvc_simple_t` class implements the virtual method
 `oksrvc_t::post_pub_init`.  What's happening here is that the OKWS system is
-initializing a [pub](/wiki/pub) object, which is used for reading
+initializing a [pub](pub) object, which is used for reading
 configuration files, and HTML templates off the file system and into OKWS.
 This virtual method gives this particular service opporunity to read in
 configuration data, perhaps specifying which databases to connect to, which
 language to run in, etc.  This virtual method is called after the
-[pub](/wiki/pub) object is initialized, but before the service has started
+[pub](pub) object is initialized, but before the service has started
 accepting incoming HTTP connections.  Note the signature of this method:
 
 ```cpp
@@ -68,7 +67,7 @@ void post_launch_pub (evb_t ev);
 
 The idea is that the service does its thing, perhaps firing off some asynchronous calls and waiting for results.  After all of that completes, it calls the `cb` callback to signify that it's done, providing `true` in the case of success and `false` in the case of failure.
 
-To drill down a bit further, let's see how this particular OKWS service implements this method.  To the class definition we add a helper method, since we're implementing a virtual method with the [tame](/wiki/tame) system.
+To drill down a bit further, let's see how this particular OKWS service implements this method.  To the class definition we add a helper method, since we're implementing a virtual method with the [tame](/maxtaco/sfslite/wiki/tame) system.
 
 ```cpp
   void post_launch_pub (evb_t ev) { post_launch_pub_T (ev); }
@@ -93,7 +92,7 @@ oksrvc_simple_t::post_launch_pub_T (evb_t ev)
 }
 ```
 
-Here's what's going on.  The two operations `oksrvc_t::post_launch_pub` and `run_cfg` are launched parallely, and control blocks until both finish.  The standard `post_launch_pub` method loads standard pub-related data, like the location of Error 400 and/or Error 404 documents.  The `run_cfg` method reads a configuration file off the disk, parses it, and loads configuration file name/value pairs into the `pub2()` object.  In this case, we're loading a file that defines which language our locale is (setting `LANG` equal to _en_).
+Here's what's going on.  The two operations `oksrvc_t::post_launch_pub` and `run_cfg` are launched parallely, and control blocks until both finish.  The standard `post_launch_pub` method loads standard pub-related data, like the location of Error 400 and/or Error 404 documents.  The `run_cfg` method reads a configuration file off the disk, parses it, and loads configuration file name/value pairs into the `pub3()` object.  In this case, we're loading a file that defines which language our locale is (setting `LANG` equal to _en_).
 
 ### Client Objects
 
