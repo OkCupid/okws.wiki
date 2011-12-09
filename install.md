@@ -49,7 +49,7 @@ In this example, we're building sfslite in "shdbg" mode (shared debug mode). Sha
 <table>
 <tr>
 <td>Library Directory</td> 
-<td>Binary Directory></td>
+<td>Binary Directory</td>
 <td>Include Directory</td>
 </tr>
 <tr>
