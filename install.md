@@ -17,7 +17,7 @@ All packages in the OKWS chain support out-of-directory builds. This means that 
 
 If you already have SFS installed on your machine, you can probably skip this step. However, it might be useful to build SFS without optimization, and with use of the Dmalloc library, to assist in the debugging of your OKWS scripts. We offer a way to install a globally accessible SFS build on your machine without disrupting your current installation. 
 
-We're currently maintaining a version of the SFS libraries that can be built independent of the higher-level SFS applications. On some machines, building the full SFS distribution might take a while, so our sfslite distribution can be safely substituted for the full build. 
+We're currently maintaining a version of the SFS libraries that can be built independent of the higher-level SFS applications. On some machines, building the full SFS distribution might take a while, so our sfslite distribution can be safely substituted for the full build.
 
 ### From Anonymous GitHub
 
@@ -46,18 +46,27 @@ Now you can build sfslite. To do this, first make a build directory to build the
 
 In this example, we're building sfslite in "shdbg" mode (shared debug mode). Shared debug mode will automatically link against the Dmalloc library, will use shared linking, and will not optimize. It will also set the //build-tag// equal to shdbg. This tag determines installation directories as follows: 
 
-|^Library Directory|''/usr/local/lib/sfslite/''//build-tag// |
-|^Binary Directory|''/usr/local/lib/sfslite/''//build-tag// |
-|^Include Directory|''/usr/local/include/sfslite/''//build-tag//|
+<table>
+<tr>
+<td>Library Directory</td> 
+<td>Binary Directory></td>
+<td>Include Directory</td>
+</tr>
+<tr>
+<td>/usr/local/lib/sfslite/_build-tag_</td>
+<td>/usr/local/lib/sfslite/_build-tag_</td>
+<td>/usr/local/include/sfslite/_build-tag_</td>
+</tr>
+</table>
 
 We could have also given the configure script (cfg) the mode lite, which has optimization -O2, no Dmalloc linking, and sets the build-tag to lite.
 
-
 Finally, install sfslite:
 
-  % su root
-  # gmake install
-
+```shell
+% su root
+# gmake install
+```
 
 ## Installing OKWS
 
