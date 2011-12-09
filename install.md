@@ -23,13 +23,13 @@ We're currently maintaining a version of the SFS libraries that can be built ind
 
 Clone our repo:
 
-```
+```shell
 % git clone https://github.com/maxtaco/sfslite
 ```
 
 This checks out a copy of the sfslite sources and places them in the `sfslite` directory on your machine. Change into your source directory and generate the appropriate configuration scripts. 
 
-```
+```shell
 % cd sfslite
 % sh setup.gnu -f -i -s
 ```
