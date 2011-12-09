@@ -289,3 +289,199 @@ We can print a nicely formatted list of them like so:
    }}
 %}
 ```
+Don't forget you can include another HTML file inside this loop. You can also pass vars to it, even ones that are objects and local to the loop:
+
+```python
+{% for (buddy, buddies) {
+       include("person_display.html", { person_to_display : buddy } ) 
+   } 
+%}
+```
+
+## Scope
+
+When you set a var, by default that variable is scoped `globally`. The key here is that a parent document will get the variable too, as well as any brother or cousin documents, after the set happens.
+
+For example, imagine a parent file:
+
+```python
+{%
+   globals { x : 10 }
+   include ("child.html")
+   print "2:%{x}"
+   include ("brother.html")
+%}
+
+
+And the child file ("child.html") is:
+
+```python
+{%
+   globals { x : 20 }
+   include ("grandchild.html")
+%}
+```
+
+And the brother file ("brother.html") is:
+
+```python
+{%
+   print "3:%{x}"
+%}
+```
+
+And the grandchild file ("grandchild.html") is:
+
+```python
+{%
+   print "1:%{x}"
+%}
+```
+
+This above example will print `1:20 2:20 3:20`, since the setting of `x` to `20` in the child document will persisnt into the grandchild, and also persist past the end of the child document, into the parent's scope, and subsequently into any files included by the parent (like "brother.html").
+
+Now image we changed the child file to use `locals` rather than `globals`.  Then, the effects of setting x will be available in the file that does the set and all of its descendants, but won't propagate to parents and brothers.  The effect of publishing the parent file would be "1:20 2:10 3:10".
+
+Passing vars inside an include is equivalent to putting a `locals` statement at the top of the include:
+
+```python
+{%
+   // Locally set age to 20 *inside* foo.html
+   include("foo.html", {age : 20})
+%}
+```
+
+For obvious reasons, assignments inside `for` loops are equivalent to `locals` and therefore only work inside the loop:
+
+```html
+{% for(buddy,buddies) {{
+      buddy.name
+}} %}
+<!-- the following will be null -->
+%{buddy.name}
+```
+
+### Dictionary files and the load command
+
+Because assignments are global, it works to include files that have a series of `global` statements inside them.
+
+```html
+{% include("country_facts.html") %}
+The center of mass of the USA is %{usa.center_of_mass}.
+```
+
+By convention, you might like to name such a file with the `.dict` extension, although that's optional.
+
+To suppress all output from the include -- such as unwanted whitespace (especially important before a `doctype` tag in HTML) -- use the `load` command, which is identical to `include` sans output:
+
+```html
+{% load("site_vars.dict" %}<?doctype ... bleah bleha bleah.
+```
+
+It's good style to use `load` and `.dict` if you know you're simply setting global vars inside an include.
+
+### Comments and language tagging
+
+Anything inside triple square brackets in pub is stripped. Gone are the days of HTML comments your users can read.  
+
+```html
+   <div>
+   [[[ Here's something no one will ever see. ]]]
+   </div>
+```
+
+Comments inside commands are not currently allowed, but use C-style comments for those:
+
+```python
+  {% globals { foo1 : "bar",
+                foo2 : "bar2", /* this is a comment (ERROR!) */
+                foo3 : "bar3" } %}
+```
+
+Double square brackets are removed, leaving their contents in place.  This can be helpful for tagging plain-language content inside HTML for translators to find:
+
+```html
+   <h1>[[Welcome back, %{screenname}.]]</h1>
+```
+
+Double square brackets inside of a double square brackets are stripped. This feature is used by OkCupid.com in its translation software; the inner comments are shown to translators.
+
+```html
+   <a href="#">[[ [[ Here "log" means a document, not a felled tree. ]] View the log]]</a>
+```
+The above simply outputs:
+
+```html
+   <a href="#">View the log</a>
+```
+
+## Arithmetic operators 
+
+```python
+   {% if (1 < 20)         {{ 1 < 20 }}
+      if (-5 == 1 - 6)    {{ -5 == 1 - 6 }} else {{ bad 2}}
+      if (!(1 >= 20))     {{ ! 1 >= 20 }}
+      if (20 + 30 > 40)   {{ 20 + 30 > 40 }}
+      if (30 != -30)      {{ 30 != -30}} %}
+````
+
+Caveat: due to parsing difficulty, currently `len(str)-1` will give you a syntax error, but `len(str)- 1` will work, or you can try `len(str) - 1`.
+
+### Regular expressions
+
+Pub3 has support for perl-compatible regular expressions, supporting most fancy features you use.  Regular expressions can be specified with either simple string syntax:
+
+   {% locals { regex : "a+b?c+" } %}
+
+or special regular-expression syntax if that floats your boat:
+
+
+   {% locals { regex1 : r{a+b?c+},
+             regex2 : r/a+b?c+/i,
+             regex3 : r#^a+b?c+$#g,
+             regex4 : r[a+b?c+] } %}
+
+
+and so forth.  As in perl, pub3 allows delimiting regular expressions with many symbols.  At the end of the day, the characters you use as delimiters don't really matter, they're just referred to in the parsing step.  Also as in perl, you can give commands to the regex after the closing delimiter.  Once you have a regular expression, you can feed it to the ''match'' or ''search'' functions:
+
+  {% if (match (regex, "aabccc")) {{ "should print!" }} %}
+  {% if (match (regex1, "aabcc")) {{ "me too!" }} %}
+
+''match'' and ''search'' are largely equivalent, except ''match'' looks to make sure that the whole string is matched, while ''search'' will be happy to find your regex anywhere in the given string.  Of course, no need for variable assignments, you can call match directly with a regular expression:
+
+
+   {% if (match (r/a+b?c+/i, "aabccc")) {{ "should print!" }} %}
+   {% if (search ("a+b?c+", "XaabccY")) {{ "me too!" }} %}
+
+Finally, 'match' and 'search' come in two different prototypes.  The first, we've already seen, take two arguments:
+
+   * match(/regex/, /text/)
+   * search(/regex/, /text/)
+
+The other takes three arguments, the middle argument being the /options/ to feed to regular expression matcher:
+
+
+   * match(/regex//, /options/, /text/)
+   * search(/regex//, /options/, /text/)
+
+### Filters and Function Calls
+
+All filters are available via the standard syntax:
+
+   toupper (html_escape ("<tag>"))
+
+or via a Django-inspired "filter" syntax:
+  
+   "<tag>"|html_escape()|toupper()
+
+or more succinctly:
+
+    "<tag>"|html_escape|toupper
+
+If calling with the Django-style filter syntax, then the value coming through the filter is the /this/ parameter, the first argument to the function.
+
+You can call the following functions and filters from Pub templates **MK NOTE Need pointer to DOCS**
+
+
+
+
