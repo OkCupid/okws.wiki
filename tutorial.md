@@ -1,4 +1,3 @@
-
 # Tutorial on Building Web Services With OKWS
 
 The gameplan for building and running a new service with OKWS is as follows:
@@ -54,12 +53,12 @@ From the code, another method of `oksrvc_simple_t` is the constructor, which jus
 
 Finally, the `oksrvc_simple_t` class implements the virtual method
 `oksrvc_t::post_pub_init`.  What's happening here is that the OKWS system is
-initializing a [pub](/wiki/pub) object, which is used for reading
+initializing a [pub](pub) object, which is used for reading
 configuration files, and HTML templates off the file system and into OKWS.
 This virtual method gives this particular service opporunity to read in
 configuration data, perhaps specifying which databases to connect to, which
 language to run in, etc.  This virtual method is called after the
-[pub](/wiki/pub) object is initialized, but before the service has started
+[pub](pub) object is initialized, but before the service has started
 accepting incoming HTTP connections.  Note the signature of this method:
 
 ```cpp
