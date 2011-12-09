@@ -482,6 +482,61 @@ If calling with the Django-style filter syntax, then the value coming through th
 
 You can call the following functions and filters from Pub templates **MK NOTE Need pointer to DOCS**
 
+### JSON
+
+If ever you want to use OKWS to output JSON, don't handroll your own:
+```python
+if (do_json) {{
+  {
+     "my_foo" : %{foo|json},
+     "my_bar" : %{bar|json},
+  }
+}}
+```
+
+This is what I call "hand-rolling JSON" and there's a much better way in
+pub:
+
+```python
+if (do_json) {
+    locals { tmp : { my_foo : foo, my_bar : bar } }
+    print tmp
+}
+```
+
+There are also nice tecniques for putting the results of including a
+file into your JSON object.  Instead of this:
+
+```python
+if (do_json) {{
+    {
+         "file_out" : {% include ("x.html") %}
+    }
+}}
+```
+
+You can do this:
+
+```python
+if (do_json) {
+     locals { file_out : {} }
+     load ("x.html", { ret : file_out })
+     print ( { file_out : file_out })
+}
+```
+
+Then in x.html, you store whatever values into the local variable 'ret':
+
+```python
+ret["dog"] = 10;
+ret["cat"] = [1,2,3];
+```
+
+And the output json will give you:
+
+```python
+{ "file_out" : { "dog" : 10, "cat" : [1,2,3} }
+```
 
 
 
