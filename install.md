@@ -23,13 +23,16 @@ We're currently maintaining a version of the SFS libraries that can be built ind
 
 Clone our repo:
 
-   % git clone https://github.com/maxtaco/sfslite
+```
+% git clone https://github.com/maxtaco/sfslite
+```
 
 This checks out a copy of the sfslite sources and places them in the `sfslite` directory on your machine. Change into your source directory and generate the appropriate configuration scripts. 
 
-   % cd sfslite
-   % sh setup.gnu -f -i -s
-
+```
+% cd sfslite
+% sh setup.gnu -f -i -s
+```
 Now you can build sfslite. To do this, first make a build directory to build the SFS object files. This might be a temporary directory, but it also might be useful to have the SFS objects around for future reference. Then, you're ready to configure and build: 
 
   % cd <builddir>
