@@ -1,3 +1,3 @@
 # Extending OKWS via Runtime Pub Libraries
 
-* Lecture materials: [Slides](/maxtaco/okws/wiki/extending:slide1)
+* Lecture materials: [Slides](wiki/extending:slide1)
