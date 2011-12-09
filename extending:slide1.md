@@ -35,4 +35,4 @@ lib_t::lib_t () : library_t ()
 
 ```
 
-  * [next](slide2)
+  * [next](wiki/extending:slide2)
