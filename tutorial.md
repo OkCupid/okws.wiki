@@ -13,7 +13,7 @@ To write an OKWS service with our given libraries, the programmer needs to imple
 
 In our example, we have the two classes as follows:
 
-```cplusplus
+```cpp
 class oksrvc_simple_t : public oksrvc_t {
 public:
   oksrvc_simple_t (int argc, char *argv[]) : oksrvc_t (argc, argv) {}
@@ -52,7 +52,15 @@ This method is called once per incoming HTTP web request, and thus there's one `
 
 From the code, another method of `oksrvc_simple_t` is the constructor, which just calls the superclass constructor with the arguments passed to `main.` This is crucial, since the underlying service object needs to parse options given to it by the OKWS launcher.
 
-Finally, the `oksrvc_simple_t` class implements the virtual method `oksrvc_t::post_pub_init`.  What's happening here is that the OKWS system is initializing a [:pub3](/wiki/:pub3) object, which is used for reading configuration files, and HTML templates off the file system and into OKWS.  This virtual method gives this particular service opporunity to read in configuration data, perhaps specifying which databases to connect to, which language to run in, etc.  This virtual method is called after the [[:pub](/wiki/:pub) object is initialized, but before the service has started accepting incoming HTTP connections.  Note the signature of this method:
+Finally, the `oksrvc_simple_t` class implements the virtual method
+`oksrvc_t::post_pub_init`.  What's happening here is that the OKWS system is
+initializing a [pub](/wiki/pub) object, which is used for reading
+configuration files, and HTML templates off the file system and into OKWS.
+This virtual method gives this particular service opporunity to read in
+configuration data, perhaps specifying which databases to connect to, which
+language to run in, etc.  This virtual method is called after the
+[pub](/wiki/pub) object is initialized, but before the service has started
+accepting incoming HTTP connections.  Note the signature of this method:
 
 ```cpp
 void post_launch_pub (evb_t ev);
