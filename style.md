@@ -44,13 +44,13 @@ okclnt_foo_t::process_impl ()
   }
   
   // body
-  twait { collect_data (@(ok)); }
+  twait { collect_data (mkevent (ok)); }
   if (ok) {
-    twait { verify_data (@(ok)); }
+    twait { verify_data (mkevent ok)); }
     if (!ok) {
       redir_loc = "/bad_data";
     } else {
-       format_output (@());
+       format_output (mkevent ());
     }
   }
 
