@@ -15,7 +15,7 @@ To write an OKWS service with our given libraries, the programmer needs to imple
 
 In our example, we have the two classes as follows:
 
-```cpp
+```c++
 class oksrvc_simple_t : public oksrvc_t {
 public:
   oksrvc_simple_t (int argc, char *argv[]) : oksrvc_t (argc, argv) {}
