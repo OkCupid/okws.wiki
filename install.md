@@ -74,14 +74,14 @@ Clone from github:
 
 ```shell
 % git clone https://github.com/maxtaco/okws
-````
+```
 
 Now, build a configuration script as usual: 
 
 ```shell
 % cd okws
 % sh setup.gnu -f -i -s
-````
+```
 
 Next, switch to your build directory, to configure and build OKWS: 
 
@@ -122,6 +122,8 @@ As before, this will yield the following install configuration:
 
 Also, you'll need to setup your log directories so that your logger can write there. This of course depends on where your log files are, and what permissions your logger runs with. See ''okws_config'' for more details. For our setup, we would do:
 
-  % mkdir /var/okws/log
-  % chown www /var/okws/log
-  % chmod 744 /var/okws/log
+```shell
+% mkdir /var/okws/log
+% chown www /var/okws/log
+% chmod 744 /var/okws/log
+```
