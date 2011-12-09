@@ -67,9 +67,7 @@ Inside Pub mode, variables should not be wrapped in `%{}`.
 
 Variables can be set either in the C++ side of things -- passed along in calls to pub -- or elsewhere in the HTML templates, which we'll get to in a little while.
 
-
-
-### Variables as objects ====
+### Variables as objects
 
 In earlier versions of pub, a template var could only be resolved to a _string_, an _integer_, a _float_, or _NULL_ (when unset).  However, in pub3 a var may be any of those things, or an _array_ of other vars, or a _dictionary_ of key-value pairs, where the key is a string, and the value is another var.  Those familiar with JavaScript Object Notation or Python should be at home with this kind of object representation:
 
@@ -91,3 +89,101 @@ On your world, pi is ${user.pi}.
 ```
 
 With associative arrays, you can use either dot notation or array notation:
+  
+   Hi, %{user["name"]}, a.k.a., %{user.name}.
+
+Later in this doc we'll cover looping (iterating) over arrays.
+
+### Including Other Templates
+
+Templates can include each other much like the old Server-Side Includes (SSIs) of yore.  The syntax is:
+
+```python
+{% include (<filename> [, dictionary assignments ]) %}
+```
+
+Here's a simple example:
+
+```python
+{% include("header.html") %}
+```
+
+And here's an example that sets a var in the included file:
+
+```python
+{% include("header.html", { bodystyle : "old-fashioned" }) %}
+```
+
+Inside header.html, we might see something like this:
+
+```html
+<body class="%{bodystyle}">
+```
+
+What's going on here?  The `include` command asks the runtime system to suck in the file `subfile.html` (in the same directory as the current template) and while so doing, to substitute all instances of `%{bodystyle}` for ``old-fashioned'' in the included template.  Of course, templates can be nested, and there are checks at runtime to make sure there are no circular inclusions.  Note it's possible to have assignments of the form:
+
+```python
+{% include("subfile.html", { "X" : "some%{foo}bar" }) %} 
+```
+ 
+That is, the _value_ half of a name-value pair can have interesting resolutions in it too. Also useful, the filename of the include can also be dynamic:
+
+```python
+{% include("subfile.%{LANG}.html", { "X" : "some%{foo}bar" }) %} 
+```
+
+This is useful, for instance, when displaying pages in different languages based on user preferences, etc.
+
+### Conditionals
+
+#### The ''If'' Statement
+
+Pub supports the ``if`` statement, which expects a series of conditionals and then output. It's best thought of as a series of if, else, else, etc. statements:
+
+```python
+   {% if (cond1) {{ output1 }}
+      elif   (cond2) {{ output2 }}
+      elif   (cond3) {{ output3 }}
+      ...etc. 
+      else {{ output4 }}
+     %}
+```
+
+As soon as a condition is met, the appropriate pub code is executed, and the `if` statement ends. Here's an example:
+
+```python
+   {% if   (user.age < 18) {{ Major burns, minor! }}
+      elif (user.age < 22) {{ Welcome to college. }}
+      elif (user.age < 30) {{ Get a job! }}
+      elif (user.age > 65) {{ Relax... }}
+      else {{ You're working for the man. }} %}
+```
+
+A default case (collected with ''true'' above) is not necessary.
+
+Boolean logic is supported in conditionals:
+
+```python
+{% if (user.age < 18 && user.gender == "female") {{ Jailbait! }} %}
+```
+
+Boolean operators can be strung together, and order of operation can be controlled through parentheses:
+
+```python
+{% if ( (a < 12 && b >= 10) || c == "foo") {{ Awesome. }} %}
+```
+
+Vars that are NULL (i.e., they haven't been set or failed a lookup) will fail comparisons and make messy warnings.  You *can* test  whether a variable is null without generating a warning:
+
+```python
+{% if (isnull(A)) {{ "A" is not set. }} %}
+```
+
+#### Double Curly Braces or Single Curly Braces in Conditionals
+
+Double curly braces switch you back to HTML mode:
+
+```python
+{% if (is_logged_in) 
+   {{ You are logged in!!! }} %}
+```
