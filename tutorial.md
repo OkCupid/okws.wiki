@@ -1,5 +1,4 @@
 
-
 # Tutorial on Building Web Services With OKWS
 
 The gameplan for building and running a new service with OKWS is as follows:
@@ -14,7 +13,7 @@ To write an OKWS service with our given libraries, the programmer needs to imple
 
 In our example, we have the two classes as follows:
 
-```c
+```cplusplus
 class oksrvc_simple_t : public oksrvc_t {
 public:
   oksrvc_simple_t (int argc, char *argv[]) : oksrvc_t (argc, argv) {}
