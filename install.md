@@ -72,67 +72,52 @@ Finally, install sfslite:
 
 Clone from github:
 
-  % git clone https://github.com/maxtaco/okws
+```shell
+% git clone https://github.com/maxtaco/okws
+````
 
 Now, build a configuration script as usual: 
 
-  % cd okws
-  % sh setup.gnu -f -i -s
+```shell
+% cd okws
+% sh setup.gnu -f -i -s
+````
 
 Next, switch to your build directory, to configure and build OKWS: 
 
-  % cd <builddir>
-  % mkdir okws
-  % cd okws
-  % <srcdir>/okws/cfg --with-mode=shdbg
-  % gmake
+```shell
+% cd <builddir>
+% mkdir okws
+% cd okws
+% <srcdir>/okws/cfg --with-mode=shdbg
+% gmake
+```
 
-Again, we're building with debug mode, which sets the same debugging option as above, looks for the SFS build with the same //shdbg// tag, and finally sets the build tag for OKWS to be //shdbg//. You can specify custom build tags with the ''--with-tag=<''//tag//''>'' option. You can link against specific installed builds of SFS with the --with-sfstag=<tag> option. There's a host of build options available, which you can access with ./configure --help. Also note that setting the DEBUG, CC, and CXX environment variables prior to running configure will set compiler debug flags, the C compiler, and the C++ compiler, respectively. Also note that cfg is a lite script that writes your configure options to a file in your build directory, and then calls configure as normal. This way, if you ever need to reconfigure, just run ''./cfg'' from your OKWS build directory. 
+Again, we're building with debug mode, which sets the same debugging option as above, looks for the SFS build with the same _shdbg_ tag, and finally sets the build tag for OKWS to be _shdbg_. You can specify custom build tags with the `--with-tag=<tag>` option. You can link against specific installed builds of SFS with the `--with-sfstag=<tag>` option. There's a host of build options available, which you can access with `./configure --help`. Also note that setting the DEBUG, CC, and CXX environment variables prior to running configure will set compiler debug flags, the C compiler, and the C++ compiler, respectively. Also note that cfg is a lite script that writes your configure options to a file in your build directory, and then calls configure as normal. This way, if you ever need to reconfigure, just run `./cfg` from your OKWS build directory. 
 
-Update (Dec. 27, 2005): On Linux FC3, OKWS struggles when using static linking. Thus, you may be better off using dynamic linking (shared libraries). That means using one of the configure flags ''--with-mode=shdbg'', ''--with-mode=shared'', or ''--with-mode=shopt''. For any of these to work, you need to have built a corresponding version of sfslite1 (as mentioned above).
 
 Finally, you can install your OKWS libraries, headers and executables: 
 
-  % su root
-  # gmake install
+```shell
+% su root
+# gmake install
 
 As before, this will yield the following install configuration: 
 
-|^Library Directory|''/usr/local/lib/okws/''//build-tag//| 
-|^Binary Directory|''/usr/local/lib/okws/''//build-tag//| 
-|^Include Directory|''/usr/local/include/okws/''//build-tag//|
+<table>
+<tr>
+<td>Library Directory</td> 
+<td>Binary Directory</td>
+<td>Include Directory</td>
+</tr>
+<tr>
+<td>/usr/local/lib/okws/<i>build-tag</i></td>
+<td>/usr/local/lib/okws/<i>build-tag</i></td>
+<td>/usr/local/include/okws/<i>build-tag</i></td>
+</tr> 
+</table>
 
-## OKWS Examples
-
-We've provided some toy examples of web services and database interfaces to show the different steps involved. They are available in the examples directory of the OKWS distribution. Note that when you build web services with OKWS, you need not put your source in OKWS's source directory; any directory will work. 
-
-  % cd <srcdir>/okws1/examples
-  % ./setup
-
-Sets of OKWS web services and database interfaces are known as modules. 
-
-  % cd <builddir>
-  % mkdir examples
-  % cd examples
-  % <srcdir>/okws1/examples/cfg --with-mode=shdbg
-  % gmake
-  % su
-  # gmake install
-
-As usual, we provide the cfg script with a build tag; it will use this tag to (1) turn on debugging compile options (2) turn off optimization (3) link against dmalloc (4) find SFS with tag debug (5) find OKWS with tag debug and (6) set the tag for this build as debug. It's possible, as usual, to build custom tags with ''--with-tag=<tag>'', to link against certain SFS builds with ''--with-sfstag=<tag>'' and to link against certain builds of OKWS with ''--with-okwstag=<tag>''. 
-
-By default, the executables and libraries compiled will be installed into: 
-
-/var/okws/modules/<//name//>/<//version//>/<//tag//>
-
-The name and the version are specified in the configure.in file for the given module. Of course, when you build your own modules, you should specify these values to your specifications. You can tweak the install prefix by adjusting ''--with-module-prefix'', and you override the module name with ''--with-name'' as arguments to the configure script. 
-
-You are now nearly ready to run OKWS. First, you'll need to install OKWS configuration files. We provide some for you in our samples directory:
-
-  % cd <srcdir>/okws1
-  % su 
-  # cp etc/okws_config.dist /usr/local/etc/okws/okws_config
-  # cp etc/pub_config.dist /usr/local/etc/okws/pub_config
+## Running....
 
 Also, you'll need to setup your log directories so that your logger can write there. This of course depends on where your log files are, and what permissions your logger runs with. See ''okws_config'' for more details. For our setup, we would do:
 
