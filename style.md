@@ -30,7 +30,7 @@ That is, this is a service _foo_, implemented with an `okclnt_foo_t` object per 
 
 ## How To Implement a ::process member method
 
-The `okclnt_t::process` method is pure virtual.  Hence, any class inheriting from `okclnt_t` must implement `::process.`  As shown above, the easiest was to do this is via [tame](/maxtaco/sfslite/wiki/tame).  Here, a helper function `okclnt_foo_t::process_impl` is where all the action is, and the standard `okclnt_foo_t::process` method just calls this implementation.  The reason for this indirection is that sometimes the [tame](/wiki/tame) system produces unexpected results when implementing a virtual function.  This case is probably fine, since there is no underlying implementation of `::process` that's being overloaded, but this particular tame-workaround is a good habit, and can never hurt.
+The `okclnt_t::process` method is pure virtual.  Hence, any class inheriting from `okclnt_t` must implement `::process.`  As shown above, the easiest was to do this is via [tame](/okws/sfslite/wiki/tame).  Here, a helper function `okclnt_foo_t::process_impl` is where all the action is, and the standard `okclnt_foo_t::process` method just calls this implementation.  The reason for this indirection is that sometimes the [tame](/wiki/tame) system produces unexpected results when implementing a virtual function.  This case is probably fine, since there is no underlying implementation of `::process` that's being overloaded, but this particular tame-workaround is a good habit, and can never hurt.
 
 Drilling down a bit further, the implementation in question might look something like this:
 
@@ -103,7 +103,7 @@ okclnt_foo_t::verify_data (cbb cb)
 
 Obviously, this example is contrived, but note the following important points:
    * The function `verify_data` "returns" its results back to its caller via its callback.  It supplies `true` as a parameter if the verification succeeded, and `false` otherwise.
-   * In every path through the function, the callback is called exactly once.  This is crucial; if the callback were called 0 times, then the caller function (`okclnt_foo_t::process_impl`) would hang indefinitely waiting for `verify_data` to complete.  If the callback were called twice, the second call might result in unexpected writes to memory and could crash the program.  [tame](/maxtaco/sfslite/wiki/tame) has built-in protection against this bug, and the runtime will panic when it's detected.
+   * In every path through the function, the callback is called exactly once.  This is crucial; if the callback were called 0 times, then the caller function (`okclnt_foo_t::process_impl`) would hang indefinitely waiting for `verify_data` to complete.  If the callback were called twice, the second call might result in unexpected writes to memory and could crash the program.  [tame](/okws/sfslite/wiki/tame) has built-in protection against this bug, and the runtime will panic when it's detected.
 
 In terms of style, the following equivalent way to write the function is less error-prone, and easier to follow:
 
@@ -127,7 +127,7 @@ okclnt_foo_t::verify_data (cbb cb)
 
 As in `okclnt_foo_t::process_impl` above, we're trying to make only one exit point from the method -- when control runs off the end of the function.  This point in the code is a convenient time for `verify_data` to call its callback, since it will happen only once per invocation.  Also note that `verify_data`'s control flow is easy to follow, without any short-curcuit return logic.  Such code layout makes debugging simpler, and code less error-prone.  The downside is that it can result is very deeply nested functions.  
 
-A final alternative for writing such a function is with a [tame](/maxtaco/sfslite/wiki/tame) feature called `autocb`.  The idea behind `autocb` is to call a given callback when the `autocb` object goes out of scope.  OkCupid has a version of `autocb` called a `trigger` class.  The code can be used as follows:
+A final alternative for writing such a function is with a [tame](/okws/sfslite/wiki/tame) feature called `autocb`.  The idea behind `autocb` is to call a given callback when the `autocb` object goes out of scope.  OkCupid has a version of `autocb` called a `trigger` class.  The code can be used as follows:
 
 ```cpp
 #include "autocb.h"

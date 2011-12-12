@@ -1,6 +1,6 @@
 # How To Install
 
-At present, OKWS services are built on top of the [sfslite](https://github.com/maxtaco/sfslite). To build OKWS services on your machine, you'll first need a reasonable installation of SFS, an installation of the OKWS core services and libraries, and finally, a development directory that allows you to build and link against the OKWS libraries. This document will step through the key points of this installation process, and will also detail some common configuration options.
+At present, OKWS services are built on top of the [sfslite](https://github.com/okws/sfslite). To build OKWS services on your machine, you'll first need a reasonable installation of SFS, an installation of the OKWS core services and libraries, and finally, a development directory that allows you to build and link against the OKWS libraries. This document will step through the key points of this installation process, and will also detail some common configuration options.
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ We're currently maintaining a version of the SFS libraries that can be built ind
 Clone our repo:
 
 ```shell
-% git clone https://github.com/maxtaco/sfslite
+% git clone https://github.com/okws/sfslite
 ```
 
 This checks out a copy of the sfslite sources and places them in the `sfslite` directory on your machine. Change into your source directory and generate the appropriate configuration scripts. 
@@ -73,7 +73,7 @@ Finally, install sfslite:
 Clone from github:
 
 ```shell
-% git clone https://github.com/maxtaco/okws
+% git clone https://github.com/okws/okws
 ```
 
 Now, build a configuration script as usual: 

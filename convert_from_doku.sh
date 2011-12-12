@@ -16,7 +16,7 @@ headings() {
 links() {
   perl -pe 's#\[\[okws:([^[\]]*)\|([^[\]]*)\]\]#[$2](/wiki/$1)#g' | \
   perl -pe 's#\[\[okws:([^[\]]*)\]\]#[$1](/wiki/$1)#g' | \
-  perl -pe 's#\[\[sfslite:([^[\]]*)\|([^[\]]*)\]\]#[$2](https://github.com/maxtaco/sfslite/wiki/$1)#g' | \
+  perl -pe 's#\[\[sfslite:([^[\]]*)\|([^[\]]*)\]\]#[$2](https://github.com/okws/sfslite/wiki/$1)#g' | \
   perl -pe 's#\[\[sfslite:([^[\]]*)\]\]#[$1](/wiki/$1)#g' | \
   perl -pe 's/\[\[([^[\]]*)\|([^[\]]*)\]\]/[$2]($1)/g' 
 }

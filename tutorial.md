@@ -67,7 +67,7 @@ void post_launch_pub (evb_t ev);
 
 The idea is that the service does its thing, perhaps firing off some asynchronous calls and waiting for results.  After all of that completes, it calls the `cb` callback to signify that it's done, providing `true` in the case of success and `false` in the case of failure.
 
-To drill down a bit further, let's see how this particular OKWS service implements this method.  To the class definition we add a helper method, since we're implementing a virtual method with the [tame](/maxtaco/sfslite/wiki/tame) system.
+To drill down a bit further, let's see how this particular OKWS service implements this method.  To the class definition we add a helper method, since we're implementing a virtual method with the [tame](/okws/sfslite/wiki/tame) system.
 
 ```cpp
   void post_launch_pub (evb_t ev) { post_launch_pub_T (ev); }
