@@ -1,7 +1,8 @@
 # Pub Objects
 
 Pub objects are a lot like [JSON objects](http://json.org): they can be dictionaries, arrays, scalars, or compositions of these three data types.  The [main Pub](/wiki/:pub) documentation shows how to access these objects from HTML and Pub modes, and also a little bit from C++ code.  This document is a further investigation of how to access and manipulate pub objects from C++ code.
-==### pub3::obj_t
+
+### pub3::obj_t
 
 The most general object type is, and its most commonly-used methods are:
 
