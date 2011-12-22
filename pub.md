@@ -311,7 +311,7 @@ For example, imagine a parent file:
    print "2:%{x}"
    include ("brother.html")
 %}
-
+```
 
 And the child file ("child.html") is:
 
@@ -423,7 +423,7 @@ The above simply outputs:
       if (!(1 >= 20))     {{ ! 1 >= 20 }}
       if (20 + 30 > 40)   {{ 20 + 30 > 40 }}
       if (30 != -30)      {{ 30 != -30}} %}
-````
+```
 
 Caveat: due to parsing difficulty, currently `len(str)-1` will give you a syntax error, but `len(str)- 1` will work, or you can try `len(str) - 1`.
 
