@@ -9,7 +9,7 @@ The first half of this document covers the template language (its enhancements),
 
 ## Template Language
 
-### Understading HTML Mode and Pub Mode
+### Understanding HTML Mode and Pub Mode
 
 All the text in your pub documents can be classified into two regions. We say those regions are in _HTML Mode_ and _Pub Mode_.  HTML mode is where you find normal HTML and variable substitution.  Pub mode is where you find all advanced pub logic.
 
