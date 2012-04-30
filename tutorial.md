@@ -6,6 +6,7 @@ The gameplan for building and running a new service with OKWS is as follows:
   - **Install your new executable in the right place.** If running OKWS as an unprivileged user, you can run in place, but if running with privileged (and binding to a low port) you must put the executable in a runtime jail along with all of the shared objects it needs to run in the jail.
   - **Edit OKWS's configuration file.** So that OKWS launches and looks for your new service.
   - **Restart OKWS.**  When adding or removing services, you must restart OKWS.
+
 ## Writing OKWS Services
 
 To write an OKWS service with our given libraries, the programmer needs to implement two OKWS classes: one corresponding to the base service object (one per running service), and one corresponding to a per-HTTP-request object. We'll be explaining this process in reference to a standard static Web server included as part of the included examples (`test/system/simple.T`). This service just reads OKWS templates off the disk and serves them to the client.
