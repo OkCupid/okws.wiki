@@ -504,7 +504,7 @@ if (do_json) {
 }
 ```
 
-There are also nice tecniques for putting the results of including a
+There are also nice techniques for putting the results of including a
 file into your JSON object.  Instead of this:
 
 ```python
