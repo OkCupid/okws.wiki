@@ -41,7 +41,8 @@ We describe this code below:
 
 The class `oksrvc_simple_t` corresponds to the long-lived HTTP service.  There will be one object allocated when the service is started up and it will persist across all requests. The primary job of the service object is to allocate new client objects as new HTTP requests come in.  It does this by implementing the `oksrvc_t::make_newclnt` virtual method.  This is the service's opportunity to make a client object of its choosing that will give the Web logic needed for the given application.  In this case:
 
-```cppokclnt_t *
+```cpp
+okclnt_t *
 oksrvc_simple_t::make_newclnt (ptr<ahttpcon> x)
 {
   return New okclnt_simple_t (x, this);
